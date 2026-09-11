@@ -115,7 +115,7 @@
            (dotimes (i n)
              (setq flat (cons (format "%s%d" (match-string 1 x) (1+ i)) flat)))))
 
-        ((string-match "^\\\([ivxlc]+\\\)\\\(?:-\\\([ivxlc]+\\\)\\\)?$" x)
+        ((string-match "^\\\([ivxlcIVXLC]+\\\)\\\(?:-\\\([ivxlcIVXLC]+\\\)\\\)?$" x)
          (let ((n (from-roman (upcase (match-string 1 x))))
                (p (from-roman (upcase (match-string 2 x)))))
            (while (<= n p)
@@ -171,7 +171,7 @@
 
     (re-search-forward "num=[\"']\\\([^\"']*\\\)[\"']")
 
-    (let ((pagenum (match-string-no-properties 1))
+    (let ((pagenum (downcase (match-string-no-properties 1)))
           (folio 1)
           (pages  pdf-pages))
       (while (and pages
