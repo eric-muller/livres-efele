@@ -7,17 +7,4 @@
     <book x='ecologie_et_liberte'/>
   </target>
 
-  <target name='export-either'>
-    <delete  dir='${exportdir}/${id}'/>
-    <mkdir  dir='${exportdir}/${id}'/>
-    <copy todir='${exportdir}/${id}' preservelastmodified="true">
-      <fileset dir='results/${id}/'>
-        <include name='*'/>
-      </fileset>
-      <fileset dir='scans/'>
-        <include name='*'/>
-      </fileset>
-    </copy>
-  </target>
-
 </project>
