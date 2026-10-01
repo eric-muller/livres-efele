@@ -372,7 +372,7 @@ correction =
   element correction {
     attribute silent { "yes" }?,   # minor and uncontroversial
     attribute original { text },   # original text
-    inline }                       # corrected text
+    inline+ }                      # corrected text
 
 sic =
   element sic {
