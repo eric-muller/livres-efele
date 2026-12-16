@@ -139,6 +139,8 @@
   </pageList>
 </xsl:template>
 
+<xsl:template match='bml:notes//bml:pagenum' mode='ncx'/>
+
 <xsl:template match='bml:pagenum' mode='ncx'>
   <xsl:variable name='targetfile'>
     <xsl:call-template name='file-of'/>
@@ -1213,6 +1215,7 @@
                 <xsl:when test='ends-with($src,".jpeg")'>image/jpeg</xsl:when>
                 <xsl:when test='ends-with($src,".gif")'>image/gif</xsl:when>
                 <xsl:when test='ends-with($src,".svg")'>image/svg+xml</xsl:when>
+                <xsl:when test='ends-with($src,".webp")'>image/webp</xsl:when>
               </xsl:choose>
             </xsl:attribute>
             <xsl:if test='$src eq $cover'>
