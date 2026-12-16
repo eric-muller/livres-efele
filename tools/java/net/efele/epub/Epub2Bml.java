@@ -38,6 +38,8 @@ public class Epub2Bml {
 
   private static final Attributes noAttributes = new AttributesImpl ();
 
+  private static String dtd_dir;
+
   private static class FlatteningHandler extends DefaultHandler {
     @Override
     public void notationDecl (String arg0, String arg1, String arg2) throws SAXException {
@@ -148,7 +150,7 @@ public class Epub2Bml {
     public InputSource resolveEntity (String publicId, String systemId) throws IOException, SAXException {
       int slash = systemId.lastIndexOf ('/');
       String s = systemId.substring (slash+1);
-      return new InputSource (new FileInputStream ("c:/users/emuller/home/eric/epub/dtd/" + s));
+      return new InputSource (new FileInputStream (dtd_dir + "/" + s));
     }
   }
 
@@ -250,6 +252,14 @@ public class Epub2Bml {
 
       if ("-dropattributes".equals (args[i])) {
         dropAttributes = true;
+        continue; }
+
+      if ("-dtddir".equals (args [i])) {
+        i++;
+        if (i >= args.length) {
+          System.err.println ("missing argument after -dtddir " + i + " " + args.length);
+          System.exit (1); }
+        dtd_dir = args [i];
         continue; }
 
       inName = args [i]; }
